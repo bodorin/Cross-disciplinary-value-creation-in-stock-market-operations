@@ -1,0 +1,32 @@
+# Supplementary S2 - SPARQL 1.1 competency queries for SOVO (prefix : <https://w3id.org/sovo#>)
+PREFIX : <https://w3id.org/sovo#>
+
+# CQ1 (materialisation of the property chain contributesValueTo, for stores without OWL 2 RL chain support)
+CONSTRUCT { ?d :contributesValueTo ?o }
+WHERE { ?vc :hasContributor ?d ; :hasTargetOperation ?o . }
+
+# CQ2 Which disciplines reduce risk in stock selection?
+SELECT DISTINCT ?d ?c WHERE {
+  ?vc :hasContributor ?d ; :hasTargetOperation :StockSelection ; :realizesValueDimension :RiskReduction .
+  ?d :hasConfidence ?c . } ORDER BY DESC(?c)
+
+# CQ3 Redundancy of each value dimension: number of distinct disciplines and families realising it
+SELECT ?v (COUNT(DISTINCT ?d) AS ?nDisciplines) (COUNT(DISTINCT ?fam) AS ?nFamilies) WHERE {
+  ?vc :hasContributor ?d ; :realizesValueDimension ?v . ?d a ?fam . ?fam rdfs:subClassOf :Discipline . }
+GROUP BY ?v ORDER BY ?nDisciplines
+
+# CQ4 Per-operation score vectors (aggregation is computed outside SPARQL 1.1, which has no product, LOG or EXP aggregate)
+SELECT ?o (GROUP_CONCAT(STR(?c); separator=" ") AS ?scores) (COUNT(DISTINCT ?d) AS ?n) WHERE {
+  { SELECT DISTINCT ?o ?d WHERE { ?vc :hasContributor ?d ; :hasTargetOperation ?o . } }
+  ?d :hasConfidence ?c . } GROUP BY ?o
+
+# CQ5 Weakest contributor per operation (minimum score)
+SELECT ?o ?d ?c WHERE {
+  ?vc :hasContributor ?d ; :hasTargetOperation ?o . ?d :hasConfidence ?c .
+  FILTER NOT EXISTS { ?vc2 :hasContributor ?d2 ; :hasTargetOperation ?o . ?d2 :hasConfidence ?c2 . FILTER(?c2 < ?c) } }
+
+# CQ6 Union (probabilistic sum) confidence with a vendor math extension (Apache Jena ARQ shown; GraphDB/Stardog have equivalents)
+PREFIX math: <http://www.w3.org/2005/xpath-functions/math#>
+SELECT ?o ((1 - math:exp(SUM(math:log(1 - ?c)))) AS ?unionConfidence) WHERE {
+  { SELECT DISTINCT ?o ?d WHERE { ?vc :hasContributor ?d ; :hasTargetOperation ?o . } }
+  ?d :hasConfidence ?c . } GROUP BY ?o

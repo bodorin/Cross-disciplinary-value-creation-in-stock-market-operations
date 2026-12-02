@@ -1,0 +1,138 @@
+@prefix :     <https://w3id.org/sovo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://w3id.org/sovo> a owl:Ontology ;
+    rdfs:label "Stock Operation Value Ontology (SOVO)"@en ;
+    owl:versionInfo "1.0" ;
+    dct:description "Cross-disciplinary value contributions of Applied Mathematics, Computer Science, Finance and Accounting to stock market operations. Placeholder namespace; replace before release."@en .
+
+# ---------- Top-level classes
+:Discipline a owl:Class .
+:StockOperation a owl:Class .
+:ValueDimension a owl:Class .
+:ValueContribution a owl:Class ;
+    rdfs:comment "Reified n-ary relation (W3C SWBP n-ary pattern): one discipline contributes to one operation, realising one or more value dimensions, with a confidence score."@en .
+[] a owl:AllDisjointClasses ; owl:members ( :Discipline :StockOperation :ValueDimension :ValueContribution ) .
+
+# ---------- Discipline families
+:AppliedMath a owl:Class ; rdfs:subClassOf :Discipline .
+:ComputerScience a owl:Class ; rdfs:subClassOf :Discipline .
+:Finance a owl:Class ; rdfs:subClassOf :Discipline .
+:Accounting a owl:Class ; rdfs:subClassOf :Discipline .
+[] a owl:AllDisjointClasses ; owl:members ( :AppliedMath :ComputerScience :Finance :Accounting ) .
+
+# ---------- Discipline subclasses (punned as individuals for assertions; OWL 2 DL punning)
+:ProbabilityTheory a owl:Class ; rdfs:subClassOf :AppliedMath .
+:ProbabilityTheory a :AppliedMath ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:StochasticCalculus a owl:Class ; rdfs:subClassOf :AppliedMath .
+:StochasticCalculus a :AppliedMath ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:LinearAlgebra a owl:Class ; rdfs:subClassOf :AppliedMath .
+:LinearAlgebra a :AppliedMath ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:OptimizationTheory a owl:Class ; rdfs:subClassOf :AppliedMath .
+:OptimizationTheory a :AppliedMath ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:TimeSeriesAnalysis a owl:Class ; rdfs:subClassOf :AppliedMath .
+:TimeSeriesAnalysis a :AppliedMath ; :hasConfidence "0.81"^^xsd:decimal ; :confidenceSource "reported" .
+:AlgorithmDesign a owl:Class ; rdfs:subClassOf :ComputerScience .
+:AlgorithmDesign a :ComputerScience ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:DataStructures a owl:Class ; rdfs:subClassOf :ComputerScience .
+:DataStructures a :ComputerScience ; :hasConfidence "0.62"^^xsd:decimal ; :confidenceSource "reported" .
+:MachineLearning a owl:Class ; rdfs:subClassOf :ComputerScience .
+:MachineLearning a :ComputerScience ; :hasConfidence "0.58"^^xsd:decimal ; :confidenceSource "reported" .
+:HighFreqTradingSystems a owl:Class ; rdfs:subClassOf :ComputerScience .
+:HighFreqTradingSystems a :ComputerScience ; :hasConfidence "0.79"^^xsd:decimal ; :confidenceSource "reported" .
+:DatabaseManagement a owl:Class ; rdfs:subClassOf :ComputerScience .
+:DatabaseManagement a :ComputerScience ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:Cybersecurity a owl:Class ; rdfs:subClassOf :ComputerScience .
+:Cybersecurity a :ComputerScience ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:AssetPricingTheory a owl:Class ; rdfs:subClassOf :Finance .
+:AssetPricingTheory a :Finance ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:PortfolioTheory a owl:Class ; rdfs:subClassOf :Finance .
+:PortfolioTheory a :Finance ; :hasConfidence "0.76"^^xsd:decimal ; :confidenceSource "reported" .
+:MarketMicrostructure a owl:Class ; rdfs:subClassOf :Finance .
+:MarketMicrostructure a :Finance ; :hasConfidence "0.82"^^xsd:decimal ; :confidenceSource "reported" .
+:DerivativesPricing a owl:Class ; rdfs:subClassOf :Finance .
+:DerivativesPricing a :Finance ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:RiskMgmtFrameworks a owl:Class ; rdfs:subClassOf :Finance .
+:RiskMgmtFrameworks a :Finance ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:FinancialStmtAnalysis a owl:Class ; rdfs:subClassOf :Accounting .
+:FinancialStmtAnalysis a :Accounting ; :hasConfidence "0.71"^^xsd:decimal ; :confidenceSource "reported" .
+:RatioAnalysis a owl:Class ; rdfs:subClassOf :Accounting .
+:RatioAnalysis a :Accounting ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+:AuditingStandards a owl:Class ; rdfs:subClassOf :Accounting .
+:AuditingStandards a :Accounting ; :hasConfidence "0.83"^^xsd:decimal ; :confidenceSource "reported" .
+:TaxAccounting a owl:Class ; rdfs:subClassOf :Accounting .
+:TaxAccounting a :Accounting ; :hasConfidence "0.59"^^xsd:decimal ; :confidenceSource "reported" .
+:CashFlowAnalysis a owl:Class ; rdfs:subClassOf :Accounting .
+:CashFlowAnalysis a :Accounting ; :hasConfidence "0.74"^^xsd:decimal ; :confidenceSource "reported" .
+:CorporateValuation a owl:Class ; rdfs:subClassOf :Accounting .
+:CorporateValuation a :Accounting ; :hasConfidence "0.68"^^xsd:decimal ; :confidenceSource "interval-midpoint [0.62,0.74]" .
+
+# ---------- Operations and value dimensions (individuals of their classes)
+:StockSelection a :StockOperation .
+:TradeExecution a :StockOperation .
+:PortfolioRebalancing a :StockOperation .
+:RiskMonitoring a :StockOperation .
+:PerformanceAttribution a :StockOperation .
+:RegulatoryReporting a :StockOperation .
+:ReturnEnhancement a :ValueDimension .
+:RiskReduction a :ValueDimension .
+:CostEfficiency a :ValueDimension .
+:SpeedOfExecution a :ValueDimension .
+:ComplianceAccuracy a :ValueDimension .
+:Scalability a :ValueDimension .
+[] a owl:AllDifferent ; owl:distinctMembers ( :StockSelection :TradeExecution :PortfolioRebalancing :RiskMonitoring :PerformanceAttribution :RegulatoryReporting ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( :ReturnEnhancement :RiskReduction :CostEfficiency :SpeedOfExecution :ComplianceAccuracy :Scalability ) .
+
+# ---------- Properties
+# Note: contributesValueTo is not declared asymmetric: OWL 2 DL forbids asymmetry on non-simple (chain-defined) properties;
+# asymmetry already follows from the disjoint domain (Discipline) and range (StockOperation).
+:hasContributor a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :ValueContribution ; rdfs:range :Discipline .
+:hasTargetOperation a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :ValueContribution ; rdfs:range :StockOperation .
+:realizesValueDimension a owl:ObjectProperty ; rdfs:domain :ValueContribution ; rdfs:range :ValueDimension .
+:contributesValueTo a owl:ObjectProperty ; rdfs:domain :Discipline ; rdfs:range :StockOperation ;
+    owl:propertyChainAxiom ( [ owl:inverseOf :hasContributor ] :hasTargetOperation ) .
+:receivesContributionFrom a owl:ObjectProperty ; owl:inverseOf :contributesValueTo .
+:enablesValueDimension a owl:ObjectProperty ; rdfs:domain :Discipline ; rdfs:range :ValueDimension ;
+    owl:propertyChainAxiom ( [ owl:inverseOf :hasContributor ] :realizesValueDimension ) .
+:hasConfidence a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:range xsd:decimal .
+:confidenceSource a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# ---------- Assertion base: value contributions
+:vc01 a :ValueContribution ; :hasContributor :ProbabilityTheory ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc02 a :ValueContribution ; :hasContributor :StochasticCalculus ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc03 a :ValueContribution ; :hasContributor :LinearAlgebra ; :hasTargetOperation :PortfolioRebalancing ; :realizesValueDimension :RiskReduction .
+:vc04 a :ValueContribution ; :hasContributor :LinearAlgebra ; :hasTargetOperation :PerformanceAttribution ; :realizesValueDimension :ComplianceAccuracy .
+:vc05 a :ValueContribution ; :hasContributor :OptimizationTheory ; :hasTargetOperation :PortfolioRebalancing ; :realizesValueDimension :ReturnEnhancement , :RiskReduction .
+:vc06 a :ValueContribution ; :hasContributor :OptimizationTheory ; :hasTargetOperation :TradeExecution ; :realizesValueDimension :CostEfficiency .
+:vc07 a :ValueContribution ; :hasContributor :TimeSeriesAnalysis ; :hasTargetOperation :StockSelection ; :realizesValueDimension :ReturnEnhancement , :RiskReduction .
+:vc08 a :ValueContribution ; :hasContributor :TimeSeriesAnalysis ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc09 a :ValueContribution ; :hasContributor :AlgorithmDesign ; :hasTargetOperation :TradeExecution ; :realizesValueDimension :SpeedOfExecution , :CostEfficiency .
+:vc10 a :ValueContribution ; :hasContributor :DataStructures ; :hasTargetOperation :TradeExecution ; :realizesValueDimension :SpeedOfExecution .
+:vc11 a :ValueContribution ; :hasContributor :MachineLearning ; :hasTargetOperation :StockSelection ; :realizesValueDimension :ReturnEnhancement .
+:vc12 a :ValueContribution ; :hasContributor :MachineLearning ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc13 a :ValueContribution ; :hasContributor :HighFreqTradingSystems ; :hasTargetOperation :TradeExecution ; :realizesValueDimension :SpeedOfExecution , :CostEfficiency .
+:vc14 a :ValueContribution ; :hasContributor :DatabaseManagement ; :hasTargetOperation :RegulatoryReporting ; :realizesValueDimension :ComplianceAccuracy , :Scalability .
+:vc15 a :ValueContribution ; :hasContributor :Cybersecurity ; :hasTargetOperation :TradeExecution ; :realizesValueDimension :RiskReduction .
+:vc16 a :ValueContribution ; :hasContributor :Cybersecurity ; :hasTargetOperation :RegulatoryReporting ; :realizesValueDimension :ComplianceAccuracy .
+:vc17 a :ValueContribution ; :hasContributor :AssetPricingTheory ; :hasTargetOperation :StockSelection ; :realizesValueDimension :ReturnEnhancement .
+:vc18 a :ValueContribution ; :hasContributor :PortfolioTheory ; :hasTargetOperation :PortfolioRebalancing ; :realizesValueDimension :ReturnEnhancement , :RiskReduction .
+:vc19 a :ValueContribution ; :hasContributor :PortfolioTheory ; :hasTargetOperation :PerformanceAttribution ; :realizesValueDimension :RiskReduction .
+:vc20 a :ValueContribution ; :hasContributor :MarketMicrostructure ; :hasTargetOperation :TradeExecution ; :realizesValueDimension :CostEfficiency .
+:vc21 a :ValueContribution ; :hasContributor :DerivativesPricing ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc22 a :ValueContribution ; :hasContributor :RiskMgmtFrameworks ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction , :ComplianceAccuracy .
+:vc23 a :ValueContribution ; :hasContributor :RiskMgmtFrameworks ; :hasTargetOperation :RegulatoryReporting ; :realizesValueDimension :ComplianceAccuracy .
+:vc24 a :ValueContribution ; :hasContributor :FinancialStmtAnalysis ; :hasTargetOperation :StockSelection ; :realizesValueDimension :ReturnEnhancement , :RiskReduction .
+:vc25 a :ValueContribution ; :hasContributor :FinancialStmtAnalysis ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc26 a :ValueContribution ; :hasContributor :FinancialStmtAnalysis ; :hasTargetOperation :RegulatoryReporting ; :realizesValueDimension :ComplianceAccuracy .
+:vc27 a :ValueContribution ; :hasContributor :RatioAnalysis ; :hasTargetOperation :StockSelection ; :realizesValueDimension :RiskReduction .
+:vc28 a :ValueContribution ; :hasContributor :AuditingStandards ; :hasTargetOperation :RegulatoryReporting ; :realizesValueDimension :ComplianceAccuracy .
+:vc29 a :ValueContribution ; :hasContributor :TaxAccounting ; :hasTargetOperation :PortfolioRebalancing ; :realizesValueDimension :CostEfficiency .
+:vc30 a :ValueContribution ; :hasContributor :TaxAccounting ; :hasTargetOperation :RegulatoryReporting ; :realizesValueDimension :ComplianceAccuracy .
+:vc31 a :ValueContribution ; :hasContributor :CashFlowAnalysis ; :hasTargetOperation :StockSelection ; :realizesValueDimension :ReturnEnhancement .
+:vc32 a :ValueContribution ; :hasContributor :CashFlowAnalysis ; :hasTargetOperation :RiskMonitoring ; :realizesValueDimension :RiskReduction .
+:vc33 a :ValueContribution ; :hasContributor :CashFlowAnalysis ; :hasTargetOperation :PerformanceAttribution ; :realizesValueDimension :ReturnEnhancement .
+:vc34 a :ValueContribution ; :hasContributor :CorporateValuation ; :hasTargetOperation :StockSelection ; :realizesValueDimension :ReturnEnhancement .
