@@ -1,4 +1,7 @@
-"""Supplementary File S3 - reproduces the numerical results reported in the Results section (SOVO v1.0).
+"""Supplementary File S3 
+- reproduces the numerical results reported in the Results section (SOVO v1.0) in 
+Popescu-Bodorin, N., Mocanu, V., Dumbravescu, D.G., Dervishi, R., Togher, M. & Balas, V.E. (2026). Formalising and Quantifying Cross-Disciplinary Value in Stock Market Operations: An OWL 2 Ontology with Aggregation-Sensitive Confidence Analysis (in Proc. of Intl. Conf. Unbordering Disciplinarity, 2026). https://github.com/bodorin/Cross-disciplinary-value-creation-in-stock-market-operations
+
 Requires numpy, scipy, pandas. Run: python S3_SOVO_analysis.py
 """
 import numpy as np, pandas as pd
